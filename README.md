@@ -4,7 +4,7 @@ A 60-second reproduction script demonstrating how dynamic tool-schema ordering r
 
 4-Turn Live API Results (gemini-3.5-flash-lite, 25 Tools Shuffled/Turn)
 
-Controlled reproduction (~6,300 input tokens/turn):
+Controlled reproduction (~6,300 input tokens/turn; 34% cached across all 4 turns):
 
 Turn	Without Pinning (observe mode)	With TokenVault Pinning (rewrite mode)	Prefix Cache Hit
 Turn 1
@@ -23,11 +23,11 @@ Run It Yourself (60 Seconds)
 1. Set your API key:bash
 export LLM_API_KEY="your-api-key"
 Use code with caution.
-2. Point URL in ab_test.py to your OpenAI-compatible endpoint (or local TokenVault proxy at http://localhost:8000/chat/completions) and run:bash
+2. Point the endpoint URL in ab_test.py to your OpenAI-compatible provider (or your local TokenVault endpoint at http://localhost:8000/chat/completions) and run:bash
 python ab_test.py
 Use code with caution.
 
-Want to Check Your Production/Staging Agent Logs?
+Want to Check Your Staging or Production Agent Logs?
 
-• Read-Only observe Mode: Run our zero-dependency Go sidecar inside your own VPC (1-line base_url change, zero requests modified, zero data leaves your network) to measure your real cache hit rate.
-• Free 1-Hour Cache Cost Review (January): Reach out on LinkedIn or X to test an observe-mode build on your staging traffic.
+• Read-Only observe Mode: Run our self-hosted prompt cache stabilizer inside your own VPC (1-line base_url change, zero requests modified, no prompts or keys logged to disk) to measure your real cache hit rate.
+• Free 10-Minute Cache Check / Audit: Reach out on LinkedIn or X (AUDIT) to test an observe-mode build on your staging traffic.
